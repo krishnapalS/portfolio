@@ -53,9 +53,8 @@ export const profile = {
   role: 'Agentic AI Engineer',
   headline:
     'Agentic AI Engineer building production AI products at Reliance Intelligence',
-  location: 'Mumbai',
-  origin: 'Sirohi, Rajasthan',
-  yearsExperience: '3+',
+  location: 'Mumbai, India',
+  yearsExperience: '3.5+',
   availability: 'Building JioMemo at Reliance Intelligence',
 
   links: {
@@ -63,9 +62,11 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/krishna-pal-deora-b4542b171',
     x: 'https://x.com/deorakp1',
     whatsapp: 'https://wa.me/919102791121',
+    phone: 'tel:+919102791121',
   } satisfies Record<string, string>,
 
   email: 'krishna.pal.deora.sde@gmail.com',
+  phoneDisplay: '+91 91027 91121',
 
   resumeUrl: null as string | null,
 
@@ -83,9 +84,9 @@ export const profile = {
     eyebrow: 'About',
     title: 'Production AI products, from agentic systems to Indic voice.',
     paragraphs: [
-      'I am an Agentic AI Engineer at Reliance Intelligence in Mumbai, part of Jio Platforms. I have 3+ years of experience building production AI products. I am currently building JioMemo, an on-prem enterprise AI meeting companion on a sovereign Indic STT, LLM, and MCP stack, showcased at India Mobile Congress 2026.',
+      'I am an Agentic AI Engineer at Reliance Intelligence in Mumbai, India, part of Jio Platforms. I have 3.5+ years of experience building production AI products. I am currently building JioMemo, an on-prem enterprise AI meeting companion on a sovereign Indic STT, LLM, and MCP stack, showcased at India Mobile Congress 2026.',
       'Before this role I was a Software Development Engineer, from SDE-I to SDE-III, at Jio Platforms from August 2023 to June 2026, working on JioVCIP and JioSign. I previously interned at Microsoft on Azure Cloud + AI.',
-      'I studied Integrated M.Tech in Mathematics & Computing at IIT (ISM) Dhanbad, with a background in applied machine learning and computer vision research. I am from Sirohi, Rajasthan, and based in Mumbai.',
+      'I studied Integrated M.Tech in Mathematics & Computing at IIT (ISM) Dhanbad, with a background in applied machine learning and computer vision research. I am based in Mumbai, India.',
     ],
     interests: [
       'Agentic AI',
@@ -100,7 +101,7 @@ export const profile = {
     {
       role: 'Agentic AI Engineer',
       org: 'Reliance Intelligence',
-      location: 'Mumbai',
+      location: 'Mumbai, India',
       period: 'Jul 2026 – Present',
       summary:
         'Part of Jio Platforms Limited. Building JioMemo, an on-prem enterprise AI meeting companion.',
@@ -483,11 +484,11 @@ export const profile = {
 
   contact: {
     eyebrow: 'Contact',
-    title: 'Email, WhatsApp, or the public profiles.',
-    lead: 'Write to the email below, start a WhatsApp chat, or use GitHub, LinkedIn, and X.',
+    title: 'Call, email, WhatsApp, or the public profiles.',
+    lead: 'Tap the number to call, write to the email below, start a WhatsApp chat, or use GitHub, LinkedIn, and X.',
   },
 
-  footerNote: 'Agentic AI Engineer · Mumbai',
+  footerNote: 'Agentic AI Engineer · Mumbai, India',
 } as const
 
 export const socialLinks: SocialLink[] = [

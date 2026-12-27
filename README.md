@@ -1,6 +1,6 @@
 # Krishna Pal Deora — portfolio
 
-A static personal site for Krishna Pal Deora, Agentic AI Engineer. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
+A static personal site for Krishna Pal Deora, Agentic AI Engineer in Mumbai, India, with 3.5+ years of experience. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ Every name, headline, section, project, and link lives in one file:
 
 `resumeUrl` is optional. Leave it `null` to hide the Resume link.
 
-Contact is links only. There is no form. Email, WhatsApp, GitHub, LinkedIn, and X are listed in `profile.ts`.
+Contact is links only. There is no form. Call, email, WhatsApp, GitHub, LinkedIn, and X are listed in `profile.ts`.
 
 The theme button in the header switches between dark and light. Dark is the default. The choice is saved in the browser.
 

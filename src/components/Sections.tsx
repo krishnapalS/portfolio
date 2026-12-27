@@ -1,5 +1,5 @@
 import { profile, socialLinks } from '../data/profile'
-import { ArrowIcon, MailIcon, WhatsAppIcon } from './Icons'
+import { ArrowIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons'
 import { socialIcon } from '../lib/socialIcon'
 import { Reveal } from './Reveal'
 
@@ -232,6 +232,10 @@ export function Contact() {
             <p className="eyebrow">{profile.contact.eyebrow}</p>
             <h2 id="contact-title">{profile.contact.title}</h2>
             <p className="lead">{profile.contact.lead}</p>
+            <a className="phone-call" href={profile.links.phone}>
+              <PhoneIcon className="icon" />
+              <span>{profile.phoneDisplay}</span>
+            </a>
             <div className="contact-actions">
               <a className="btn btn-primary" href={`mailto:${profile.email}`}>
                 Email
@@ -247,6 +251,16 @@ export function Contact() {
               </a>
             </div>
             <ul className="contact-links">
+              <li>
+                <a href={profile.links.phone}>
+                  <PhoneIcon className="icon" />
+                  <span>
+                    <strong>{profile.phoneDisplay}</strong>
+                    <em>Call me</em>
+                  </span>
+                  <ArrowIcon className="icon" />
+                </a>
+              </li>
               <li>
                 <a href={`mailto:${profile.email}`}>
                   <MailIcon className="icon" />

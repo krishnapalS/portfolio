@@ -1,5 +1,6 @@
 import { profile, socialLinks } from '../data/profile'
 import { socialIcon } from '../lib/socialIcon'
+import { PhoneIcon } from './Icons'
 
 const bars = [18, 34, 52, 28, 64, 42, 76, 36, 58, 24, 70, 46, 32, 60, 22, 48, 66, 30, 54, 20]
 
@@ -15,7 +16,7 @@ export function Hero() {
           <h1 id="hero-name">{profile.name}</h1>
           <p className="headline">{profile.headline}</p>
           <p className="hero-meta">
-            {profile.origin}
+            {profile.location}
             <span aria-hidden="true"> · </span>
             {profile.yearsExperience} years
             <span aria-hidden="true"> · </span>
@@ -30,6 +31,12 @@ export function Hero() {
             </a>
           </div>
           <ul className="social-row">
+            <li>
+              <a href={profile.links.phone} aria-label={`Call ${profile.phoneDisplay}`}>
+                <PhoneIcon className="icon" />
+                <span>Call</span>
+              </a>
+            </li>
             {socialLinks.map((link) => {
               const Icon = socialIcon(link.label)
               return (

@@ -76,6 +76,17 @@ export function WhatsAppIcon({ className }: IconProps) {
   )
 }
 
+export function PhoneIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path
+        d="M7.2 3.8h2.3l1.2 3.1-1.5 1.1a12.4 12.4 0 0 0 6.8 6.8l1.1-1.5 3.1 1.2v2.3c0 .9-.7 1.7-1.6 1.8A15.6 15.6 0 0 1 3.6 5.4c.1-.9.9-1.6 1.8-1.6Z"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function MoonIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
