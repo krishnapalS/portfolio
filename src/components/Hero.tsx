@@ -1,6 +1,6 @@
 import { profile, socialLinks } from '../data/profile'
 import { socialIcon } from '../lib/socialIcon'
-import { PhoneIcon } from './Icons'
+import { DocumentIcon, PhoneIcon } from './Icons'
 
 const bars = [18, 34, 52, 28, 64, 42, 76, 36, 58, 24, 70, 46, 32, 60, 22, 48, 66, 30, 54, 20]
 
@@ -32,6 +32,16 @@ export function Hero() {
             </a>
             <a className="btn btn-ghost" href="#contact">
               Contact
+            </a>
+            <a
+              className="btn btn-ghost"
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              <DocumentIcon className="icon" />
+              Resume
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
           <ul className="social-row">

@@ -134,6 +134,10 @@ export function Header() {
                 {item.label}
               </a>
             ))}
+            <a href={profile.resumeUrl} target="_blank" rel="noopener">
+              Resume
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </nav>
 
           <div className="header-actions">
@@ -182,6 +186,19 @@ export function Header() {
                   {item.label}
                 </a>
               ))}
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener"
+                onClick={() => {
+                  restoreFocus.current = false
+                  document.body.style.overflow = ''
+                  setOpen(false)
+                }}
+              >
+                Resume
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </nav>
           </div>
         ) : null}

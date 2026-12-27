@@ -70,7 +70,7 @@ export const profile = {
   email: 'krishna.pal.deora.sde@gmail.com',
   phoneDisplay: '+91 91027 91121',
 
-  resumeUrl: null as string | null,
+  resumeUrl: 'https://drive.google.com/file/d/1ie6yME5-QobmsoJOK08_ew1cDTmS4Gey/view?usp=drivesdk',
 
   nav: [
     { id: 'about', label: 'About' },

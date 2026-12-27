@@ -30,7 +30,7 @@ Every name, headline, section, project, and link lives in one file:
 2. Change the text, add a project, or fill a placeholder.
 3. Save. The dev server reloads.
 
-`resumeUrl` is optional. Leave it `null` to hide the Resume link.
+`resumeUrl` is the public resume PDF. The hero, header, mobile menu, and Contact section link to it.
 
 Contact is links only. There is no form. Call, email, WhatsApp, GitHub, LinkedIn, and X are listed in `profile.ts`.
 

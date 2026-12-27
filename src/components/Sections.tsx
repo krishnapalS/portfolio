@@ -1,5 +1,5 @@
 import { profile, socialLinks } from '../data/profile'
-import { ArrowIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons'
+import { ArrowIcon, DocumentIcon, MailIcon, PhoneIcon, WhatsAppIcon } from './Icons'
 import { socialIcon } from '../lib/socialIcon'
 import { Reveal } from './Reveal'
 
@@ -299,18 +299,17 @@ export function Contact() {
                   </li>
                 )
               })}
-              {profile.resumeUrl ? (
-                <li>
-                  <a href={profile.resumeUrl} target="_blank" rel="noreferrer noopener">
-                    <span>
-                      <strong>Resume</strong>
-                      <em>Open resume</em>
-                    </span>
-                    <ArrowIcon className="icon" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ) : null}
+              <li>
+                <a href={profile.resumeUrl} target="_blank" rel="noopener">
+                  <DocumentIcon className="icon" />
+                  <span>
+                    <strong>View Resume</strong>
+                    <em>Open the PDF</em>
+                  </span>
+                  <ArrowIcon className="icon" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
             </ul>
           </div>
         </Reveal>
