@@ -1,6 +1,6 @@
 # Krishna Pal Deora — portfolio
 
-A static personal site for Krishna Pal Deora, AI Engineer. Dark theme, responsive layout, and no backend.
+A static personal site for Krishna Pal Deora, AI Engineer. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
 
 ## Run locally
 
@@ -39,6 +39,8 @@ Placeholders to fill when you want them public:
 - Projects — add or remove cards. Use `kind: 'product'` for work systems and `kind: 'opensource'` for GitHub repos.
 
 Contact is links only. There is no form.
+
+The theme button in the header switches between dark and light. Dark is the default. The choice is saved in the browser.
 
 ## What’s on the page
 

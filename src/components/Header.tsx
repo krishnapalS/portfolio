@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react'
 import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { CloseIcon, MenuIcon } from './Icons'
+import { ThemeToggle } from './ThemeToggle'
 
 const sectionIds = profile.nav.map((item) => item.id)
 
@@ -44,16 +45,19 @@ export function Header() {
           ))}
         </nav>
 
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls={menuId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
-          {open ? <CloseIcon className="icon" /> : <MenuIcon className="icon" />}
-        </button>
+        <div className="header-actions">
+          <ThemeToggle />
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+            {open ? <CloseIcon className="icon" /> : <MenuIcon className="icon" />}
+          </button>
+        </div>
       </div>
 
       {open ? (

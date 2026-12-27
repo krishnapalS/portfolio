@@ -1,21 +1,58 @@
 @import "tailwindcss";
 
-:root {
+:root,
+html[data-theme="dark"] {
   --bg: #07080c;
   --bg-elev: #10131a;
   --bg-soft: #161b24;
+  --header-bg: rgba(7, 8, 12, 0.78);
   --line: rgba(243, 239, 230, 0.1);
   --line-strong: rgba(232, 184, 109, 0.38);
   --text: #f3efe6;
   --muted: #b7b1a6;
   --accent: #e8b86d;
+  --accent-btn: #e8b86d;
   --accent-ink: #1a1408;
+  --accent-soft: rgba(232, 184, 109, 0.12);
+  --accent-glow: rgba(232, 184, 109, 0.14);
+  --accent-fade: rgba(232, 184, 109, 0.25);
+  --wash: rgba(96, 140, 148, 0.1);
+  --hover: rgba(243, 239, 230, 0.06);
+  --chip: rgba(243, 239, 230, 0.03);
+  --card-top: rgba(22, 27, 36, 0.92);
+  --card-bottom: rgba(16, 19, 26, 0.92);
+  --featured: rgba(232, 184, 109, 0.22);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   --radius: 22px;
   --header: 72px;
   --sans: "Outfit", "Segoe UI", sans-serif;
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f6f1e7;
+  --bg-elev: #fffdf8;
+  --bg-soft: #efe6d6;
+  --header-bg: rgba(246, 241, 231, 0.86);
+  --line: rgba(36, 30, 22, 0.12);
+  --line-strong: rgba(138, 90, 18, 0.42);
+  --text: #1c1812;
+  --muted: #5c5348;
+  --accent: #8a5a12;
+  --accent-btn: #e0b15a;
+  --accent-ink: #1a1408;
+  --accent-soft: rgba(184, 122, 32, 0.14);
+  --accent-glow: rgba(196, 138, 42, 0.16);
+  --accent-fade: rgba(184, 122, 32, 0.28);
+  --wash: rgba(72, 112, 118, 0.1);
+  --hover: rgba(36, 30, 22, 0.06);
+  --chip: rgba(36, 30, 22, 0.04);
+  --card-top: rgba(255, 253, 248, 0.96);
+  --card-bottom: rgba(255, 250, 242, 0.96);
+  --featured: rgba(138, 90, 18, 0.28);
+  --shadow: 0 18px 40px rgba(70, 52, 24, 0.08);
+  color-scheme: light;
 }
 
 * {
@@ -32,8 +69,8 @@ body {
   min-width: 320px;
   color: var(--text);
   background:
-    radial-gradient(900px 480px at 88% -8%, rgba(232, 184, 109, 0.14), transparent 58%),
-    radial-gradient(700px 420px at -8% 18%, rgba(96, 140, 148, 0.1), transparent 52%),
+    radial-gradient(900px 480px at 88% -8%, var(--accent-glow), transparent 58%),
+    radial-gradient(700px 420px at -8% 18%, var(--wash), transparent 52%),
     var(--bg);
   font-family: var(--sans);
   font-size: 1.05rem;
@@ -89,7 +126,7 @@ a {
   z-index: 40;
   padding: 10px 14px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-btn);
   color: var(--accent-ink);
   text-decoration: none;
   font-weight: 600;
@@ -110,7 +147,7 @@ a {
   z-index: 20;
   height: var(--header);
   border-bottom: 1px solid var(--line);
-  background: rgba(7, 8, 12, 0.78);
+  background: var(--header-bg);
   backdrop-filter: blur(16px);
 }
 
@@ -136,14 +173,38 @@ a {
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: rgba(232, 184, 109, 0.12);
+  background: var(--accent-soft);
   color: var(--accent);
   font-family: var(--serif);
   font-size: 0.95rem;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--line-strong);
+  background: var(--hover);
+}
+
 .nav-desktop {
   display: none;
+  align-items: center;
   gap: 6px;
 }
 
@@ -158,7 +219,7 @@ a {
 .nav-desktop a:hover,
 .nav-desktop a.is-active {
   color: var(--text);
-  background: rgba(243, 239, 230, 0.06);
+  background: var(--hover);
 }
 
 .menu-toggle {
@@ -178,7 +239,7 @@ a {
   z-index: 30;
   padding: 12px 16px 20px;
   border-bottom: 1px solid var(--line);
-  background: #07080c;
+  background: var(--bg);
 }
 
 .nav-mobile nav {
@@ -195,7 +256,7 @@ a {
 }
 
 .nav-mobile a:hover {
-  background: rgba(243, 239, 230, 0.06);
+  background: var(--hover);
 }
 
 .icon {
@@ -230,7 +291,7 @@ a {
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(232, 184, 109, 0.55);
+  box-shadow: 0 0 0 0 var(--accent-fade);
   animation: pulse 2.4s ease-out infinite;
 }
 
@@ -299,13 +360,13 @@ h3 {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-btn);
   color: var(--accent-ink);
 }
 
 .btn-ghost {
   border: 1px solid var(--line);
-  background: rgba(243, 239, 230, 0.03);
+  background: var(--chip);
 }
 
 .social-row,
@@ -349,7 +410,7 @@ h3 {
 .contact-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(22, 27, 36, 0.92), rgba(16, 19, 26, 0.92));
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
   box-shadow: var(--shadow);
 }
 
@@ -385,7 +446,7 @@ h3 {
 .wave span {
   flex: 1;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--accent), rgba(232, 184, 109, 0.25));
+  background: linear-gradient(180deg, var(--accent), var(--accent-fade));
   transform-origin: bottom;
   animation: wave 1.8s ease-in-out infinite;
 }
@@ -448,7 +509,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--text);
-  background: rgba(243, 239, 230, 0.03);
+  background: var(--chip);
   font-size: 0.92rem;
 }
 
@@ -527,7 +588,7 @@ h3 {
 }
 
 .featured {
-  border-color: rgba(232, 184, 109, 0.22);
+  border-color: var(--featured);
 }
 
 .subhead {
@@ -632,13 +693,13 @@ h3 {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(232, 184, 109, 0.5);
+    box-shadow: 0 0 0 0 var(--accent-fade);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(232, 184, 109, 0);
+    box-shadow: 0 0 0 10px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(232, 184, 109, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 
@@ -649,6 +710,7 @@ h3 {
 
   .nav-desktop {
     display: flex;
+    margin-left: auto;
   }
 
   .menu-toggle,

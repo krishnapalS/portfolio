@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme')
+          var theme = saved === 'light' ? 'light' : 'dark'
+          document.documentElement.setAttribute('data-theme', theme)
+          document.documentElement.style.colorScheme = theme
+          var themeColor = document.querySelector('meta[name="theme-color"]')
+          if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#f6f1e7' : '#07080c')
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark')
+        }
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -9,7 +23,7 @@
       content="Krishna Pal Deora, AI Engineer building production Voice AI and enterprise AI for India."
     />
     <meta name="theme-color" content="#07080c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta property="og:title" content="Krishna Pal Deora" />
     <meta property="og:description" content="AI Engineer building production Voice AI and enterprise AI for India." />
     <meta property="og:image" content="/og.jpg" />
