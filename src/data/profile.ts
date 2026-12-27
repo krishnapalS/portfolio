@@ -265,7 +265,7 @@ export const profile = {
   contact: {
     eyebrow: 'Contact',
     title: 'Find me on GitHub, LinkedIn, and X.',
-    lead: 'No form here. These links go straight to the profiles.',
+    lead: 'GitHub, LinkedIn, and X are the best way to reach me.',
   },
 
   footerNote: 'AI Engineer · Mumbai',

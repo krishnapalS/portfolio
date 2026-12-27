@@ -233,6 +233,20 @@ a {
   color: var(--text);
 }
 
+.nav-scrim {
+  position: fixed;
+  inset: var(--header) 0 0;
+  z-index: 19;
+  border: 0;
+  padding: 0;
+  background: rgba(7, 8, 12, 0.52);
+  cursor: pointer;
+}
+
+html[data-theme="light"] .nav-scrim {
+  background: rgba(28, 24, 18, 0.28);
+}
+
 .nav-mobile {
   position: absolute;
   inset: var(--header) 0 auto;
@@ -255,7 +269,8 @@ a {
   font-size: 1.15rem;
 }
 
-.nav-mobile a:hover {
+.nav-mobile a:hover,
+.nav-mobile a.is-active {
   background: var(--hover);
 }
 
@@ -322,10 +337,11 @@ h3 {
 
 .headline {
   margin: 18px 0 0;
-  max-width: 22ch;
+  max-width: 28ch;
   color: var(--text);
   font-size: clamp(1.25rem, 2.6vw, 1.7rem);
   line-height: 1.35;
+  text-wrap: balance;
 }
 
 .hero-meta,
@@ -580,6 +596,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   text-decoration: none;
 }
 
@@ -601,6 +618,11 @@ h3 {
 
 .education-card {
   margin-top: 24px;
+}
+
+.skill-grid > .reveal,
+.skill-card {
+  height: 100%;
 }
 
 .skill-card h3 {
@@ -714,7 +736,8 @@ h3 {
   }
 
   .menu-toggle,
-  .nav-mobile {
+  .nav-mobile,
+  .nav-scrim {
     display: none;
   }
 
