@@ -2,6 +2,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import {
   About,
+  Achievements,
   Contact,
   Education,
   Experience,
@@ -26,6 +27,7 @@ export default function App() {
         <Experience />
         <Projects />
         <Education />
+        <Achievements />
         <Skills />
         <Contact />
       </main>

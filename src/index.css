@@ -634,6 +634,25 @@ h3 {
   margin-top: 24px;
 }
 
+.achievement-grid {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement-card h3 {
+  font-size: 1.25rem;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 .skill-grid > .reveal,
 .skill-card {
   height: 100%;
@@ -738,17 +757,6 @@ h3 {
     width: min(1120px, calc(100% - 48px));
   }
 
-  .nav-desktop {
-    display: flex;
-    margin-left: auto;
-  }
-
-  .menu-toggle,
-  .nav-mobile,
-  .nav-scrim {
-    display: none;
-  }
-
   .hero {
     padding: 72px 0 40px;
   }
@@ -760,12 +768,26 @@ h3 {
   }
 
   .project-grid,
-  .skill-grid {
+  .skill-grid,
+  .achievement-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-panel {
     padding: 40px;
+  }
+}
+
+@media (min-width: 980px) {
+  .nav-desktop {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .menu-toggle,
+  .nav-mobile,
+  .nav-scrim {
+    display: none;
   }
 }
 
@@ -776,6 +798,10 @@ h3 {
 
   .skill-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .achievement-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

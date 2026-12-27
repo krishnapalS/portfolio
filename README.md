@@ -1,6 +1,6 @@
 # Krishna Pal Deora — portfolio
 
-A static personal site for Krishna Pal Deora, AI Engineer. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
+A static personal site for Krishna Pal Deora, Agentic AI Engineer. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
 
 ## Run locally
 
@@ -30,15 +30,9 @@ Every name, headline, section, project, and link lives in one file:
 2. Change the text, add a project, or fill a placeholder.
 3. Save. The dev server reloads.
 
-Placeholders to fill when you want them public:
+`resumeUrl` is optional. Leave it `null` to hide the Resume link.
 
-- `email` — set a string to show an email link. Leave `null` to hide it.
-- `resumeUrl` — set a URL to show a Resume link. Leave `null` to hide it.
-- Microsoft internship — replace the placeholder highlight with the team, dates, and what you worked on.
-- Skills — add frameworks or tools you want listed. The current list stays close to stated interests and public GitHub repositories.
-- Projects — add or remove cards. Use `kind: 'product'` for work systems and `kind: 'opensource'` for GitHub repos.
-
-Contact is links only. There is no form.
+Contact is links only. There is no form. Email, WhatsApp, GitHub, LinkedIn, and X are listed in `profile.ts`.
 
 The theme button in the header switches between dark and light. Dark is the default. The choice is saved in the browser.
 
@@ -49,8 +43,9 @@ Section links such as `/#projects` open on that section, including when the page
 - Hero with name, headline, and profile links
 - About
 - Experience
-- Work: Voice Stack, Vyapar Sarthak, GST Sarthak, JioSign, and selected public repositories
+- Work: JioMemo, Indic Voice Stack, JioSign, JioVCIP, and selected public repositories
 - Education
+- Achievements
 - Skills
 - Contact
 

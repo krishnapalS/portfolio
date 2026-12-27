@@ -61,19 +61,19 @@ export function Hero() {
           </div>
           <ul className="panel-list">
             <li>
+              <span>Current</span>
+              JioMemo · on-prem meeting companion
+            </li>
+            <li>
               <span>Voice</span>
-              Voice Stack · Indic languages
+              Indic Voice Stack · 12+ Indic languages
             </li>
             <li>
-              <span>Enterprise</span>
-              Vyapar Sarthak · GST Sarthak
-            </li>
-            <li>
-              <span>Roadmap</span>
-              JioSign AI
+              <span>Earlier</span>
+              JioSign · JioVCIP
             </li>
           </ul>
-          <p className="panel-foot">Vyapar Sarthak and GST Sarthak were showcased at India Mobile Congress 2026</p>
+          <p className="panel-foot">JioMemo was showcased at India Mobile Congress 2026</p>
         </aside>
       </div>
     </section>

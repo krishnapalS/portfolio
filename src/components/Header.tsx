@@ -22,7 +22,7 @@ export function Header() {
   const restoreFocus = useRef(false)
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 760px)')
+    const media = window.matchMedia('(min-width: 980px)')
     const onChange = () => {
       if (media.matches) setOpen(false)
     }

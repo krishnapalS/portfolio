@@ -1,5 +1,5 @@
 import { profile, socialLinks } from '../data/profile'
-import { ArrowIcon } from './Icons'
+import { ArrowIcon, MailIcon, WhatsAppIcon } from './Icons'
 import { socialIcon } from '../lib/socialIcon'
 import { Reveal } from './Reveal'
 
@@ -84,7 +84,17 @@ export function Projects() {
             <Reveal key={project.name} delayMs={index * 60}>
               <article className="card project-card featured">
                 <p className="card-kicker">{project.note}</p>
-                <h3>{project.name}</h3>
+                <h3>
+                  {project.href ? (
+                    <a href={project.href} target="_blank" rel="noreferrer noopener">
+                      {project.name}
+                      <ArrowIcon className="icon" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
                 <p>{project.summary}</p>
                 <ul className="chip-row compact">
                   {project.tags.map((tag) => (
@@ -136,7 +146,7 @@ export function Education() {
       <div className="shell">
         <Reveal>
           <p className="eyebrow">Education</p>
-          <h2 id="education-title">IIT (ISM) Dhanbad</h2>
+          <h2 id="education-title">Mathematics & Computing</h2>
         </Reveal>
         {profile.education.map((item) => (
           <Reveal key={item.school}>
@@ -144,9 +154,42 @@ export function Education() {
               <p className="card-kicker">{item.period}</p>
               <h3>{item.credential}</h3>
               <p>{item.school}</p>
+              {item.detail ? <p>{item.detail}</p> : null}
             </article>
           </Reveal>
         ))}
+        <Reveal>
+          <ul className="chip-row" aria-label="Certifications">
+            {profile.certifications.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Achievements() {
+  return (
+    <section className="section" id="achievements" aria-labelledby="achievements-title">
+      <div className="shell">
+        <Reveal>
+          <p className="eyebrow">{profile.achievementsIntro.eyebrow}</p>
+          <h2 id="achievements-title">{profile.achievementsIntro.title}</h2>
+        </Reveal>
+        <ul className="achievement-grid">
+          {profile.achievements.map((item, index) => (
+            <li key={item.title}>
+              <Reveal delayMs={index * 40}>
+                <article className="card achievement-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </article>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -189,7 +232,42 @@ export function Contact() {
             <p className="eyebrow">{profile.contact.eyebrow}</p>
             <h2 id="contact-title">{profile.contact.title}</h2>
             <p className="lead">{profile.contact.lead}</p>
+            <div className="contact-actions">
+              <a className="btn btn-primary" href={`mailto:${profile.email}`}>
+                Email
+              </a>
+              <a
+                className="btn btn-ghost"
+                href={profile.links.whatsapp}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                WhatsApp chat
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
             <ul className="contact-links">
+              <li>
+                <a href={`mailto:${profile.email}`}>
+                  <MailIcon className="icon" />
+                  <span>
+                    <strong>Email</strong>
+                    <em>{profile.email}</em>
+                  </span>
+                  <ArrowIcon className="icon" />
+                </a>
+              </li>
+              <li>
+                <a href={profile.links.whatsapp} target="_blank" rel="noreferrer noopener">
+                  <WhatsAppIcon className="icon" />
+                  <span>
+                    <strong>WhatsApp</strong>
+                    <em>wa.me/919102791121</em>
+                  </span>
+                  <ArrowIcon className="icon" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
               {socialLinks.map((link) => {
                 const Icon = socialIcon(link.label)
                 return (
@@ -206,17 +284,6 @@ export function Contact() {
                   </li>
                 )
               })}
-              {profile.email ? (
-                <li>
-                  <a href={`mailto:${profile.email}`}>
-                    <span>
-                      <strong>Email</strong>
-                      <em>{profile.email}</em>
-                    </span>
-                    <ArrowIcon className="icon" />
-                  </a>
-                </li>
-              ) : null}
               {profile.resumeUrl ? (
                 <li>
                   <a href={profile.resumeUrl} target="_blank" rel="noreferrer noopener">
