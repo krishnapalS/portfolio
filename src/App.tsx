@@ -9,15 +9,18 @@ import {
   Projects,
   Skills,
 } from './components/Sections'
+import { useHashScroll } from './hooks/useHashScroll'
 
 export default function App() {
+  useHashScroll()
+
   return (
     <>
-      <a className="skip-link" href="#about">
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
         <Experience />

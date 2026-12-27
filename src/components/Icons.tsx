@@ -49,3 +49,20 @@ export function CloseIcon({ className }: IconProps) {
     </svg>
   )
 }
+
+export function SunIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function MoonIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 6.6 6.6 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" strokeLinejoin="round" />
+    </svg>
+  )
+}

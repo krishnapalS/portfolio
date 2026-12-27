@@ -1,28 +1,45 @@
 import { useEffect, useState } from 'react'
 
 export function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState(ids[0] ?? '')
+  const [active, setActive] = useState('')
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
+    let frame = 0
 
-    if (elements.length === 0) return
+    const update = () => {
+      frame = 0
+      const header = document.querySelector('.site-header')
+      const offset = (header instanceof HTMLElement ? header.offsetHeight : 72) + 28
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        const next = visible[0]?.target.id
-        if (next) setActive(next)
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
-    )
+      if (atBottom) {
+        setActive(ids[ids.length - 1] ?? '')
+        return
+      }
 
-    for (const el of elements) observer.observe(el)
-    return () => observer.disconnect()
+      let current = ''
+      for (const id of ids) {
+        const element = document.getElementById(id)
+        if (!element) continue
+        if (element.getBoundingClientRect().top <= offset) current = id
+      }
+      setActive(current)
+    }
+
+    const onScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [ids])
 
   return active
