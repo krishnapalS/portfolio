@@ -1,3 +1,4 @@
+import { BackToTop } from './components/BackToTop'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import {
@@ -32,6 +33,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }
