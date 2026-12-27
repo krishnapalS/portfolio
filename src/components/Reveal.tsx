@@ -14,7 +14,7 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
     if (!el) return
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
+    if (reduce || typeof IntersectionObserver === 'undefined') {
       el.classList.add('is-visible')
       return
     }
@@ -36,7 +36,7 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
-      className={`reveal ${className}`}
+      className={`reveal ${className}`.trim()}
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {children}

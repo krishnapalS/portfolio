@@ -42,6 +42,8 @@ Contact is links only. There is no form.
 
 The theme button in the header switches between dark and light. Dark is the default. The choice is saved in the browser.
 
+Section links such as `/#projects` open on that section, including when the page is loaded fresh.
+
 ## What’s on the page
 
 - Hero with name, headline, and profile links

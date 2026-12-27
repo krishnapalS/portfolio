@@ -4,7 +4,10 @@ export function useActiveSection(ids: string[]) {
   const [active, setActive] = useState('')
 
   useEffect(() => {
+    let frame = 0
+
     const update = () => {
+      frame = 0
       const header = document.querySelector('.site-header')
       const offset = (header instanceof HTMLElement ? header.offsetHeight : 72) + 28
       const atBottom =
@@ -24,12 +27,18 @@ export function useActiveSection(ids: string[]) {
       setActive(current)
     }
 
+    const onScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(update)
+    }
+
     update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
   }, [ids])
 

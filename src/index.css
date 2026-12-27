@@ -231,6 +231,7 @@ a {
   border-radius: 14px;
   background: transparent;
   color: var(--text);
+  cursor: pointer;
 }
 
 .nav-scrim {
@@ -312,11 +313,16 @@ html[data-theme="light"] .nav-scrim {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--serif);
-  font-weight: 550;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.08;
+}
+
+#main:focus {
+  outline: none;
 }
 
 h1 {
@@ -592,7 +598,14 @@ h3 {
   margin-top: 24px;
 }
 
-.project-card h3 a {
+.project-card h3,
+.project-card h4 {
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+}
+
+.project-card h3 a,
+.project-card h4 a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -600,7 +613,8 @@ h3 {
   text-decoration: none;
 }
 
-.project-card h3 a:hover {
+.project-card h3 a:hover,
+.project-card h4 a:hover {
   color: var(--accent);
 }
 
@@ -659,6 +673,10 @@ h3 {
   border-color: var(--line-strong);
 }
 
+.contact-links a:not(:has(.icon)) {
+  grid-template-columns: 1fr auto;
+}
+
 .contact-links strong,
 .contact-links em {
   display: block;
@@ -669,17 +687,6 @@ h3 {
   font-style: normal;
   font-size: 0.9rem;
   overflow-wrap: anywhere;
-}
-
-.placeholder-note,
-.is-placeholder .placeholder-note {
-  margin: 14px 0 0;
-  color: var(--accent);
-  font-size: 0.9rem;
-}
-
-.is-placeholder {
-  border-style: dashed;
 }
 
 .site-footer {
@@ -698,7 +705,8 @@ h3 {
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal:focus-within {
   opacity: 1;
   transform: none;
 }

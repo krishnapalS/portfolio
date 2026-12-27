@@ -104,7 +104,7 @@ export function Projects() {
             <Reveal key={project.name} delayMs={index * 50}>
               <article className="card project-card">
                 <p className="card-kicker">GitHub</p>
-                <h3>
+                <h4>
                   {project.href ? (
                     <a href={project.href} target="_blank" rel="noreferrer noopener">
                       {project.name}
@@ -114,7 +114,7 @@ export function Projects() {
                   ) : (
                     project.name
                   )}
-                </h3>
+                </h4>
                 <p>{project.summary}</p>
                 <ul className="chip-row compact">
                   {project.tags.map((tag) => (
