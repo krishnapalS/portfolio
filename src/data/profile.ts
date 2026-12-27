@@ -86,7 +86,7 @@ export const profile = {
     paragraphs: [
       'I am an Agentic AI Engineer at Reliance Intelligence in Mumbai, India, part of Jio Platforms. I have 3.5+ years of experience building production AI products. I am currently building JioMemo, an on-prem enterprise AI meeting companion on a sovereign Indic STT, LLM, and MCP stack, showcased at India Mobile Congress 2026.',
       'Before this role I was a Software Development Engineer, from SDE-I to SDE-III, at Jio Platforms from August 2023 to June 2026, working on JioVCIP and JioSign. I previously interned at Microsoft on Azure Cloud + AI.',
-      'I studied Integrated M.Tech in Mathematics & Computing at IIT (ISM) Dhanbad, with a background in applied machine learning and computer vision research. I am based in Mumbai, India.',
+      'I studied B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing at IIT (ISM) Dhanbad, 2018–2023, with 8.12 CGPA, and a background in applied machine learning and computer vision research. I am based in Mumbai, India.',
     ],
     interests: [
       'Agentic AI',
@@ -120,7 +120,7 @@ export const profile = {
       summary:
         'Progressed from SDE-I on JioVCIP video-KYC to SDE-II and SDE-III on JioSign.',
       highlights: [
-        'SDE-III, JioSign (Dec 2025 – Jun 2026): owned design and reliability of digital signing and identity services for 25M+ users, at 4M+ requests/day and 99.95% availability. Cut p99 latency 38% and reached 2.4x peak throughput. Integrated LLM document understanding, RAG, and agentic workflows with LangGraph and MCP. Mentored 5 engineers.',
+        'SDE-III, JioSign (Dec 2025 – Jun 2026): owned design and reliability of digital signing and identity services for 25M+ users, at 4M+ requests/day and 99.95% availability. Cut p99 latency 38% and reached 2.4x peak throughput. Added LLM document understanding, RAG, and agentic workflows with LangGraph and MCP. Mentored 5 engineers.',
         'SDE-II, JioSign (Sep 2024 – Dec 2025): full-stack features at 800K+ daily transactions. Cut retrieval time 55% and infra cost 22%. Onboarded 12+ FinTech and enterprise partners.',
         'SDE-I, JioVCIP video-KYC (Aug 2023 – Aug 2024): onboarded 1M+ customers across 7+ financial institutions. Cut p95 retrieval 46% and reached 1.8x API throughput. Star Performer.',
       ],
@@ -359,7 +359,7 @@ export const profile = {
   education: [
     {
       school: 'IIT (ISM) Dhanbad',
-      credential: 'Integrated M.Tech, Mathematics & Computing',
+      credential: 'B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing',
       period: '2018 – 2023',
       detail: '8.12 CGPA',
     },

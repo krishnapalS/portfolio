@@ -1,6 +1,6 @@
 # Krishna Pal Deora — portfolio
 
-A static personal site for Krishna Pal Deora, Agentic AI Engineer in Mumbai, India, with 3.5+ years of experience. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
+A static personal site for Krishna Pal Deora, Agentic AI Engineer in Mumbai, India, with 3.5+ years of experience. Education: B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing at IIT (ISM) Dhanbad, 2018-2023, 8.12 CGPA. Dark theme by default, with a light theme toggle, responsive layout, and no backend.
 
 ## Run locally
 
@@ -44,7 +44,7 @@ Section links such as `/#projects` open on that section, including when the page
 - About
 - Experience
 - Work: JioMemo, Indic Voice Stack, JioSign, JioVCIP, and selected public repositories
-- Education
+- Education: B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing at IIT (ISM) Dhanbad, 2018-2023, 8.12 CGPA
 - Achievements
 - Skills
 - Contact
