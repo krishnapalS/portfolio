@@ -1,0 +1,81 @@
+import { profile, socialLinks } from '../data/profile'
+import { socialIcon } from '../lib/socialIcon'
+
+const bars = [18, 34, 52, 28, 64, 42, 76, 36, 58, 24, 70, 46, 32, 60, 22, 48, 66, 30, 54, 20]
+
+export function Hero() {
+  return (
+    <section className="hero" id="top" aria-labelledby="hero-name">
+      <div className="shell hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <span className="pulse" aria-hidden="true" />
+            {profile.role} · {profile.location}
+          </p>
+          <h1 id="hero-name">{profile.name}</h1>
+          <p className="headline">{profile.headline}</p>
+          <p className="hero-meta">
+            {profile.origin}
+            <span aria-hidden="true"> · </span>
+            {profile.yearsExperience} years
+            <span aria-hidden="true"> · </span>
+            Ex-Microsoft intern
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#projects">
+              See the work
+            </a>
+            <a className="btn btn-ghost" href="#contact">
+              Contact
+            </a>
+          </div>
+          <ul className="social-row">
+            {socialLinks.map((link) => {
+              const Icon = socialIcon(link.label)
+              return (
+                <li key={link.label}>
+                  <a href={link.href} target="_blank" rel="noreferrer noopener">
+                    <Icon className="icon" />
+                    <span>{link.label}</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+
+        <aside className="hero-panel" aria-label="Current focus">
+          <p className="panel-kicker">Now</p>
+          <p className="panel-title">{profile.availability}</p>
+          <div className="wave" aria-hidden="true">
+            {bars.map((height, index) => (
+              <span
+                key={index}
+                style={{
+                  height: `${height}%`,
+                  animationDelay: `${index * 70}ms`,
+                }}
+              />
+            ))}
+          </div>
+          <ul className="panel-list">
+            <li>
+              <span>Voice</span>
+              Voice Stack · Indic languages
+            </li>
+            <li>
+              <span>Enterprise</span>
+              Vyapar Sarthak · GST Sarthak
+            </li>
+            <li>
+              <span>Roadmap</span>
+              JioSign AI
+            </li>
+          </ul>
+          <p className="panel-foot">Vyapar Sarthak and GST Sarthak were showcased at India Mobile Congress 2026</p>
+        </aside>
+      </div>
+    </section>
+  )
+}
