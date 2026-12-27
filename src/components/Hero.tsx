@@ -9,6 +9,7 @@ export function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-name">
       <div className="shell hero-grid">
         <div className="hero-copy">
+          <p className="hero-school">{profile.educationHighlight}</p>
           <p className="eyebrow">
             <span className="pulse" aria-hidden="true" />
             {profile.role} · {profile.location}
@@ -24,7 +25,10 @@ export function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">
-              See the work
+              Projects
+            </a>
+            <a className="btn btn-ghost" href="#education">
+              Education
             </a>
             <a className="btn btn-ghost" href="#contact">
               Contact

@@ -146,7 +146,7 @@ export function Education() {
       <div className="shell">
         <Reveal>
           <p className="eyebrow">Education</p>
-          <h2 id="education-title">Mathematics & Computing</h2>
+          <h2 id="education-title">IIT Dhanbad</h2>
         </Reveal>
         {profile.education.map((item) => (
           <Reveal key={item.school}>
@@ -155,6 +155,7 @@ export function Education() {
               <h3>{item.credential}</h3>
               <p>{item.school}</p>
               {item.detail ? <p>{item.detail}</p> : null}
+              {item.note ? <p className="education-note">{item.note}</p> : null}
             </article>
           </Reveal>
         ))}

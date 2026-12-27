@@ -49,14 +49,14 @@ export function Header() {
   useEffect(() => {
     if (!open) {
       if (restoreFocus.current) {
-        menuButtonRef.current?.focus()
+        menuButtonRef.current?.focus({ preventScroll: true })
         restoreFocus.current = false
       }
       return
     }
 
     const firstLink = headerRef.current?.querySelector<HTMLElement>('.nav-mobile a')
-    firstLink?.focus()
+    firstLink?.focus({ preventScroll: true })
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -74,10 +74,10 @@ export function Header() {
 
       if (event.shiftKey && current === first) {
         event.preventDefault()
-        last.focus()
+        last.focus({ preventScroll: true })
       } else if (!event.shiftKey && current === last) {
         event.preventDefault()
-        first.focus()
+        first.focus({ preventScroll: true })
       }
     }
 
@@ -175,7 +175,7 @@ export function Header() {
                       history.replaceState(null, '', `#${id}`)
                       const heading = document.getElementById(`${id}-title`)
                       heading?.setAttribute('tabindex', '-1')
-                      heading?.focus()
+                      heading?.focus({ preventScroll: true })
                     })
                   }}
                 >

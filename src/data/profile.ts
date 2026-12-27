@@ -35,6 +35,7 @@ export type EducationItem = {
   credential: string
   period: string
   detail?: string
+  note?: string
 }
 
 export type SkillGroup = {
@@ -56,6 +57,7 @@ export const profile = {
   location: 'Mumbai, India',
   yearsExperience: '3.5+',
   availability: 'Building JioMemo at Reliance Intelligence',
+  educationHighlight: 'IIT Dhanbad · B.Tech + M.Tech, Mathematics & Computing',
 
   links: {
     github: 'https://github.com/krishnapalS',
@@ -73,10 +75,10 @@ export const profile = {
   nav: [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Work' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
     { id: 'education', label: 'Education' },
     { id: 'achievements', label: 'Achievements' },
-    { id: 'skills', label: 'Skills' },
     { id: 'contact', label: 'Contact' },
   ],
 
@@ -86,7 +88,7 @@ export const profile = {
     paragraphs: [
       'I am an Agentic AI Engineer at Reliance Intelligence in Mumbai, India, part of Jio Platforms. I have 3.5+ years of experience building production AI products. I am currently building JioMemo, an on-prem enterprise AI meeting companion on a sovereign Indic STT, LLM, and MCP stack, showcased at India Mobile Congress 2026.',
       'Before this role I was a Software Development Engineer, from SDE-I to SDE-III, at Jio Platforms from August 2023 to June 2026, working on JioVCIP and JioSign. I previously interned at Microsoft on Azure Cloud + AI.',
-      'I studied B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing at IIT (ISM) Dhanbad, 2018–2023, with 8.12 CGPA, and a background in applied machine learning and computer vision research. I am based in Mumbai, India.',
+      'I studied B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing at IIT Dhanbad, 2018–2023, with 8.12 CGPA, and a background in applied machine learning and computer vision research. I am based in Mumbai, India.',
     ],
     interests: [
       'Agentic AI',
@@ -197,7 +199,7 @@ export const profile = {
   ] satisfies ExperienceItem[],
 
   projectsIntro: {
-    eyebrow: 'Work',
+    eyebrow: 'Projects',
     title: 'What I build',
     lead: 'Work products first, then pinned and notable GitHub repositories and resume projects.',
   },
@@ -358,10 +360,11 @@ export const profile = {
 
   education: [
     {
-      school: 'IIT (ISM) Dhanbad',
+      school: 'IIT Dhanbad',
       credential: 'B.Tech + M.Tech (Dual Degree, 5 years), Mathematics & Computing',
       period: '2018 – 2023',
       detail: '8.12 CGPA',
+      note: 'IIT (ISM) Dhanbad',
     },
   ] satisfies EducationItem[],
 
